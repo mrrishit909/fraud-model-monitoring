@@ -1,0 +1,8 @@
+rule,steps_fired_before_break,steps_fired_from_break,fired_at_break,first_alarm_from_break,steps_before,steps_from_break
+random forest: score PSI above 0.25,0,0,False,,,
+random forest: flag rate outside the validation range,0,0,False,,,
+random forest: F1 below half the validation mean,0,7,True,43.0,,43 44 45 46 47 48 49
+logistic regression: score PSI above 0.25,1,6,False,44.0,40,44 45 46 47 48 49
+logistic regression: flag rate outside the validation range,1,2,False,44.0,41,44 45
+logistic regression: F1 below half the validation mean,1,5,True,43.0,36,43 44 45 46 47
+more drifting features than any validation step,2,1,False,45.0,37 39,45

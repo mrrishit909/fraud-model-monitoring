@@ -1,0 +1,21 @@
+{
+  "pulled": "2026-10-03",
+  "files": {
+    "elliptic_txs_features.csv": {
+      "url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_features.csv.zip",
+      "zip_bytes": 150601883,
+      "bytes": 689683771,
+      "rows": 203769,
+      "sha256_zip": "d33d62159e64b5e889f1a7ea880227c612775b58d409598855e0c4400fa52b3e",
+      "sha256": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0"
+    },
+    "elliptic_txs_classes.csv": {
+      "url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_classes.csv.zip",
+      "zip_bytes": 925698,
+      "bytes": 3305144,
+      "rows": 203770,
+      "sha256_zip": "4ca957f0ceffd5dd164e255c7d5ad9ee69a6fa64ae1dd94d6f113e5ebf3b07ba",
+      "sha256": "93e2e7b2405c735ba752bf6ba06b947561deddd1f5a8fc91e46f6a4c0e439493"
+    }
+  }
+}

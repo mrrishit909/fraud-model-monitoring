@@ -1,0 +1,24 @@
+check,value
+transactions,203769.0
+columns,167.0
+features,165.0
+duplicate transaction ids,0.0
+time steps,49.0
+first time step,1.0
+last time step,49.0
+fewest transactions in a step,1089.0
+most transactions in a step,7880.0
+illicit,4545.0
+licit,42019.0
+unknown,157205.0
+unknown share,0.7714863399241297
+lowest labelled share of a step,0.11206099815157117
+highest labelled share of a step,0.4286231884057971
+blank feature values,0.0
+"training transactions (labelled, steps 1 to 29)",26381.0
+training illicit,2871.0
+reference transactions (steps 30 to 34),15461.0
+labelled transactions in the reference steps,3513.0
+labelled transactions in the deployment steps,16670.0
+illicit among them,1083.0
+steps after the break with fewer than 25 labelled illicit,5.0
