@@ -65,7 +65,8 @@ def metrics(y, s, thr=THRESHOLD):
 
 
 def edges_of(v):
-    e = np.unique(np.quantile(v, np.linspace(0, 1, 11))); e[0], e[-1] = -np.inf, np.inf; return e
+    s = np.sort(v); m = len(s) - 1; lo = [m * k // 10 for k in range(11)]; rem = [m * k % 10 for k in range(11)]           # the deciles, linear interpolation with the position kept in whole numbers so that no rounding decides which bin a value on an edge falls in
+    e = np.unique([s[a_] + (s[min(a_ + 1, m)] - s[a_]) * r / 10 for a_, r in zip(lo, rem)]); e[0], e[-1] = -np.inf, np.inf; return e
 
 
 def psi(a, e, edges):
@@ -74,7 +75,8 @@ def psi(a, e, edges):
 
 def main():
     R.mkdir(exist_ok=True)
-    F = pd.read_csv(D / "elliptic_txs_features.csv", header=None, dtype=np.float64); Cl = pd.read_csv(D / "elliptic_txs_classes.csv"); n = len(F)
+    # the default parser is not correctly rounded: in a test of 4.95 million cells, 60% differed from Python's float() in the last bits
+    F = pd.read_csv(D / "elliptic_txs_features.csv", header=None, dtype=np.float64, float_precision="round_trip"); Cl = pd.read_csv(D / "elliptic_txs_classes.csv"); n = len(F)
     assert (F[0].to_numpy().astype(np.int64) == Cl["txId"].to_numpy()).all()
     step = F[1].to_numpy().astype(int); X = F.iloc[:, 2:].to_numpy(); lab_s = Cl["class"].to_numpy(); y = np.where(lab_s == "1", 1.0, np.where(lab_s == "2", 0.0, np.nan)); lab = ~np.isnan(y)
     ref = (step >= VAL_START) & (step <= VAL_END); tr = lab & (step <= TRAIN_END)
